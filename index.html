@@ -19,7 +19,7 @@ html { color-scheme: light; scroll-behavior: smooth; }
 body { background: #fff; color: var(--navy); font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); line-height: 1.65; word-break: keep-all; overflow-wrap: break-word; }
 ul, ol { padding: 0; list-style: none; }
 dd { margin: 0; }
-h1, h2, h3, .big, .mail { font-family: "Do Hyeon", "Pretendard Variable", sans-serif; font-weight: 400; letter-spacing: -.01em; line-height: 1.15; text-wrap: balance; }
+h1, h2, h3, .big { font-family: "Do Hyeon", "Pretendard Variable", sans-serif; font-weight: 400; letter-spacing: -.01em; line-height: 1.15; text-wrap: balance; }
 h2 { font-size: clamp(2.75rem, 6.6vw, 5.5rem); }
 a { color: inherit; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
@@ -166,8 +166,8 @@ figure { margin: 0; }
 .plan h3 { font-size: clamp(1.625rem, 2.3vw, 2.125rem); line-height: 1.25; margin-top: 4px; }
 .plan p { font-size: 1.125rem; margin-top: 10px; }
 .runway { display: block; width: 100%; height: auto; margin-top: 40px; }
-footer { background: var(--navy); color: #fff; padding-block: 28px 80px; }
-.mail { display: inline-block; font-size: clamp(2rem, 7.2vw, 6rem); text-decoration-thickness: 3px; text-underline-offset: 10px; margin: 8px 0 28px; }
+footer { background: var(--navy); color: #fff; padding-block: 12px 36px; font-size: 1.0625rem; }
+footer a { margin-left: 8px; text-underline-offset: 4px; }
 
 /* 노트북처럼 세로가 낮은 화면: 첫 화면이 한눈에 들어오고 전체가 덜 크게 */
 @media (min-width: 861px) and (max-height: 820px) {
@@ -189,7 +189,6 @@ footer { background: var(--navy); color: #fff; padding-block: 28px 80px; }
   h2 { font-size: clamp(2.5rem, 4.6vw, 4rem); }
   .essay h2 { font-size: clamp(2rem, 3vw, 2.625rem); }
   .lab svg { max-height: 260px; }
-  .mail { font-size: clamp(2rem, 5vw, 4.25rem); }
 }
 
 @media (max-width: 860px) {
@@ -237,24 +236,24 @@ footer { background: var(--navy); color: #fff; padding-block: 28px 80px; }
       <svg class="scene wide" viewBox="0 0 1400 580" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="이민기의 사진과 활주로에서 위성까지 날아오르는 전투기">
         <circle cx="1130" cy="400" r="262" fill="#1b62e2"/><circle cx="1130" cy="400" r="184" fill="#3a83f2"/>
         <g fill="#fff"><circle cx="905" cy="150" r="2"/><circle cx="1340" cy="250" r="2.5"/><circle cx="1370" cy="150" r="2"/></g>
-        <path d="M280 556C600 556 830 440 990 270S1210 80 1310 66" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 13" stroke-linecap="round"/>
+        <path class="track" d="M280 556C600 556 830 440 990 270S1210 80 1310 66" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 13" stroke-linecap="round"/>
         <use href="#sat" transform="translate(1310 68) rotate(-10)"/>
         <use href="#me" transform="translate(996 258) scale(.619)"/>
-        <use href="#jet" transform="translate(722 455) rotate(-27) scale(.92)"/>
+        <use class="fly" href="#jet" transform="translate(722 455) rotate(-27) scale(.92)"/>
       </svg>
       <div class="copy">
         <h1>활주로에서<br>우주까지</h1>
-        <p class="hello">안녕하세요, 이민기입니다</p>
-        <p>공군에서 전투기를 보며 꿈을 찾았고, 창원대학교에서 우주항공공학을 공부하고 있습니다. 로켓엔진을 설계하고 방위산업 이야기를 쉽게 풀어 쓰며, 하늘의 안전을 지키는 품질 엔지니어를 향해 나아가고 있습니다.</p>
-        <div class="go"><a href="#about">소개 읽기</a><a href="#blog">블로그</a><a href="#contact">연락하기</a></div>
+        <p class="hello">우주항공공학과 3학년 이민기입니다</p>
+        <p>공군에서 전투기를 보며 꿈을 찾았고, 창원대학교에서 그 꿈을 향해 공부하고 있습니다. 로켓엔진을 설계하고 방위산업 이야기를 쉽게 풀어 쓰며, 하늘의 안전을 지키는 품질 엔지니어를 향해 나아가고 있습니다.</p>
+        <div class="go"><a href="#about">소개 읽기</a><a href="#blog">블로그</a></div>
       </div>
       <svg class="scene narrow" viewBox="0 0 400 250" role="img" aria-label="이민기의 사진과 활주로에서 위성까지 날아오르는 전투기">
         <circle cx="292" cy="176" r="116" fill="#1b62e2"/><circle cx="292" cy="176" r="82" fill="#3a83f2"/>
         <g fill="#fff"><circle cx="60" cy="60" r="1.6"/><circle cx="150" cy="40" r="1.2"/><circle cx="20" cy="130" r="1.2"/><circle cx="385" cy="90" r="1.3"/></g>
-        <path d="M0 240C70 236 150 172 205 112S310 34 356 30" fill="none" stroke="#fff" stroke-width="1.8" stroke-dasharray="1 7" stroke-linecap="round"/>
+        <path class="track" d="M0 240C70 236 150 172 205 112S310 34 356 30" fill="none" stroke="#fff" stroke-width="1.8" stroke-dasharray="1 7" stroke-linecap="round"/>
         <use href="#sat" transform="translate(356 30) rotate(-10) scale(.55)"/>
         <use href="#me" transform="translate(223 85) scale(.317)"/>
-        <use href="#jet" transform="translate(112 182) rotate(-34) scale(.5)"/>
+        <use class="fly" href="#jet" transform="translate(112 182) rotate(-34) scale(.5)"/>
       </svg>
     </div>
     <a class="card proj" href="#project">
@@ -263,9 +262,9 @@ footer { background: var(--navy); color: #fff; padding-block: 28px 80px; }
       <span>프로젝트 보기</span>
       <svg viewBox="0 4 482 188" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M4 77H145L169 90.6L478 8V188L169 105.4L145 119H4Z" fill="#2f86e6" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
     </a>
-    <div class="card stat" style="grid-area:gpa"><h3>학점</h3><p class="big">4.21</p><p>4.5 만점</p></div>
-    <div class="card stat" style="grid-area:eng;background:var(--sky)"><h3>영어</h3><p class="big" style="color:var(--navy)">IH</p><p>토익스피킹 140점</p></div>
-    <div class="card stat award" style="grid-area:award"><h3>병역</h3><p class="big">공군</p><p>2025년 전역</p></div>
+    <div class="card stat" style="grid-area:gpa"><h3>학점</h3><p class="big">4.21</p><p>4.5 만점<br>2학년 2학기까지</p></div>
+    <div class="card stat" style="grid-area:eng;background:var(--sky)"><h3>영어</h3><p class="big" style="color:var(--navy)">IH</p><p>토익스피킹 140점<br>2026년 11월</p></div>
+    <div class="card stat award" style="grid-area:award"><h3>병역</h3><p class="big">공군</p><p>2023년 4월 입대<br>2025년 1월 전역</p></div>
   </div>
 </header>
 
@@ -332,7 +331,7 @@ footer { background: var(--navy); color: #fff; padding-block: 28px 80px; }
         <h3>이렇게 설계했습니다</h3>
         <ol class="flow">
           <li><b>임무 정하기</b>저궤도에서 정지궤도까지 가는 데 필요한 속도 변화량을 3.93 km/s로 계산했습니다.</li>
-          <li><b>연소 해석</b>NASA CEA로 산화제와 연료의 비율을 바꿔 가며 가장 효율이 좋은 조건을 찾았습니다.</li>
+          <li><b>연소 해석</b>NASA의 계산 프로그램 CEA로 산화제와 연료의 비율을 바꿔 가며 가장 효율이 좋은 조건을 찾았습니다.</li>
           <li><b>치수 계산</b>MATLAB으로 연소실과 노즐의 크기, 필요한 추진제의 양을 계산했습니다.</li>
           <li><b>두께와 3D 모델</b>압력과 열을 견디는 벽 두께를 정하고, 팀에서 3D 모델과 도면으로 완성했습니다.</li>
         </ol>
@@ -341,14 +340,14 @@ footer { background: var(--navy); color: #fff; padding-block: 28px 80px; }
         <h3>가정이 바뀌면 답도 바뀌었습니다</h3>
         <div>
           <div class="say">
-            <p>노즐에서 화학 반응이 멈춘다고 보느냐(Frozen), 끝까지 이어진다고 보느냐(Equilibrium)에 따라 산화제와 연료의 가장 좋은 혼합비가 달랐습니다.</p>
+            <p>연소 해석에는 NASA가 개발한 화학평형 계산 프로그램 CEA를 사용했습니다. CEA는 노즐에서 화학 반응이 멈춘다고 보는 Frozen과, 끝까지 이어진다고 보는 Equilibrium 두 가지 가정으로 성능을 계산합니다. 어느 쪽으로 보느냐에 따라 산화제와 연료의 가장 좋은 혼합비가 달랐습니다.</p>
             <p>실제 엔진은 그 사이에 있을 것으로 예상됩니다. 그래서 하나로 단정하지 않고 두 조건으로 각각 설계해, 성능이 나올 수 있는 범위를 함께 제시했습니다.</p>
           </div>
         </div>
       </div>
       <div class="lab1">
         <div class="picks">
-          <fieldset><legend>해석 가정</legend>
+          <fieldset><legend>NASA CEA 해석 가정</legend>
             <label><input type="radio" name="model" value="F" checked><span>Frozen</span></label><label><input type="radio" name="model" value="E"><span>Equilibrium</span></label>
           </fieldset>
           <div class="mix"><label for="of">막대로 혼합비를 바꿔 보세요</label><input id="of" type="range" min="1.8" max="3.4" step="0.1" value="1.8"></div>
@@ -404,7 +403,7 @@ footer { background: var(--navy); color: #fff; padding-block: 28px 80px; }
       <svg viewBox="0 0 800 220" role="img" aria-label="전기추진기에서 푸른 플라즈마가 뿜어져 나오는 그림">
         <defs><linearGradient id="plume"><stop offset="0" stop-color="#8fc6ff" stop-opacity=".95"/><stop offset=".35" stop-color="#2f86e6" stop-opacity=".5"/><stop offset="1" stop-color="#2f86e6" stop-opacity="0"/></linearGradient></defs>
         <path d="M206 84L800 14V206L206 136Z" fill="url(#plume)"/>
-        <g fill="#fff"><circle cx="300" cy="85" r="3.3" opacity="0.89"/><circle cx="382" cy="83" r="2.9" opacity="0.78"/><circle cx="231" cy="105" r="3.5" opacity="0.98"/><circle cx="715" cy="154" r="1.6" opacity="0.36"/><circle cx="609" cy="75" r="2.0" opacity="0.49"/><circle cx="463" cy="89" r="2.6" opacity="0.68"/><circle cx="271" cy="88" r="3.4" opacity="0.93"/><circle cx="290" cy="136" r="3.3" opacity="0.90"/><circle cx="653" cy="151" r="1.9" opacity="0.44"/><circle cx="633" cy="70" r="2.0" opacity="0.46"/><circle cx="336" cy="119" r="3.1" opacity="0.84"/><circle cx="587" cy="153" r="2.1" opacity="0.52"/><circle cx="688" cy="51" r="1.7" opacity="0.39"/><circle cx="506" cy="128" r="2.5" opacity="0.62"/><circle cx="445" cy="80" r="2.7" opacity="0.70"/><circle cx="426" cy="74" r="2.8" opacity="0.73"/><circle cx="727" cy="165" r="1.6" opacity="0.34"/><circle cx="470" cy="91" r="2.6" opacity="0.67"/><circle cx="709" cy="121" r="1.7" opacity="0.36"/><circle cx="690" cy="160" r="1.7" opacity="0.39"/><circle cx="446" cy="102" r="2.7" opacity="0.70"/><circle cx="502" cy="103" r="2.5" opacity="0.63"/><circle cx="266" cy="99" r="3.4" opacity="0.93"/><circle cx="642" cy="49" r="1.9" opacity="0.45"/><circle cx="224" cy="116" r="3.6" opacity="0.99"/><circle cx="321" cy="112" r="3.2" opacity="0.86"/><circle cx="425" cy="96" r="2.8" opacity="0.73"/><circle cx="772" cy="61" r="1.4" opacity="0.28"/><circle cx="391" cy="86" r="2.9" opacity="0.77"/><circle cx="523" cy="86" r="2.4" opacity="0.60"/><circle cx="360" cy="128" r="3.0" opacity="0.81"/><circle cx="342" cy="114" r="3.1" opacity="0.84"/><circle cx="705" cy="52" r="1.7" opacity="0.37"/><circle cx="229" cy="97" r="3.5" opacity="0.98"/><circle cx="609" cy="125" r="2.0" opacity="0.49"/><circle cx="300" cy="100" r="3.3" opacity="0.89"/><circle cx="273" cy="108" r="3.4" opacity="0.92"/><circle cx="223" cy="119" r="3.6" opacity="0.99"/><circle cx="699" cy="176" r="1.7" opacity="0.38"/><circle cx="589" cy="166" r="2.1" opacity="0.52"/><circle cx="217" cy="101" r="3.6" opacity="1.00"/><circle cx="749" cy="153" r="1.5" opacity="0.31"/><circle cx="390" cy="146" r="2.9" opacity="0.77"/><circle cx="515" cy="144" r="2.4" opacity="0.61"/><circle cx="328" cy="89" r="3.2" opacity="0.85"/><circle cx="409" cy="79" r="2.8" opacity="0.75"/></g>
+        <g id="plasma" fill="#fff"><circle cx="300" cy="85" r="3.3" opacity="0.89"/><circle cx="382" cy="83" r="2.9" opacity="0.78"/><circle cx="231" cy="105" r="3.5" opacity="0.98"/><circle cx="715" cy="154" r="1.6" opacity="0.36"/><circle cx="609" cy="75" r="2.0" opacity="0.49"/><circle cx="463" cy="89" r="2.6" opacity="0.68"/><circle cx="271" cy="88" r="3.4" opacity="0.93"/><circle cx="290" cy="136" r="3.3" opacity="0.90"/><circle cx="653" cy="151" r="1.9" opacity="0.44"/><circle cx="633" cy="70" r="2.0" opacity="0.46"/><circle cx="336" cy="119" r="3.1" opacity="0.84"/><circle cx="587" cy="153" r="2.1" opacity="0.52"/><circle cx="688" cy="51" r="1.7" opacity="0.39"/><circle cx="506" cy="128" r="2.5" opacity="0.62"/><circle cx="445" cy="80" r="2.7" opacity="0.70"/><circle cx="426" cy="74" r="2.8" opacity="0.73"/><circle cx="727" cy="165" r="1.6" opacity="0.34"/><circle cx="470" cy="91" r="2.6" opacity="0.67"/><circle cx="709" cy="121" r="1.7" opacity="0.36"/><circle cx="690" cy="160" r="1.7" opacity="0.39"/><circle cx="446" cy="102" r="2.7" opacity="0.70"/><circle cx="502" cy="103" r="2.5" opacity="0.63"/><circle cx="266" cy="99" r="3.4" opacity="0.93"/><circle cx="642" cy="49" r="1.9" opacity="0.45"/><circle cx="224" cy="116" r="3.6" opacity="0.99"/><circle cx="321" cy="112" r="3.2" opacity="0.86"/><circle cx="425" cy="96" r="2.8" opacity="0.73"/><circle cx="772" cy="61" r="1.4" opacity="0.28"/><circle cx="391" cy="86" r="2.9" opacity="0.77"/><circle cx="523" cy="86" r="2.4" opacity="0.60"/><circle cx="360" cy="128" r="3.0" opacity="0.81"/><circle cx="342" cy="114" r="3.1" opacity="0.84"/><circle cx="705" cy="52" r="1.7" opacity="0.37"/><circle cx="229" cy="97" r="3.5" opacity="0.98"/><circle cx="609" cy="125" r="2.0" opacity="0.49"/><circle cx="300" cy="100" r="3.3" opacity="0.89"/><circle cx="273" cy="108" r="3.4" opacity="0.92"/><circle cx="223" cy="119" r="3.6" opacity="0.99"/><circle cx="699" cy="176" r="1.7" opacity="0.38"/><circle cx="589" cy="166" r="2.1" opacity="0.52"/><circle cx="217" cy="101" r="3.6" opacity="1.00"/><circle cx="749" cy="153" r="1.5" opacity="0.31"/><circle cx="390" cy="146" r="2.9" opacity="0.77"/><circle cx="515" cy="144" r="2.4" opacity="0.61"/><circle cx="328" cy="89" r="3.2" opacity="0.85"/><circle cx="409" cy="79" r="2.8" opacity="0.75"/></g>
         <path d="M8 74h72v72H8z" fill="#0b4fd0" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
         <path d="M80 56h112v108H80z" fill="#1249ab" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
         <path d="M108 56v108M136 56v108M164 56v108" stroke="#8fc6ff" stroke-width="7"/>
@@ -479,9 +478,7 @@ footer { background: var(--navy); color: #fff; padding-block: 28px 80px; }
 
 <footer id="contact">
   <div class="wrap">
-    <h3 style="font-size:1.75rem">연락하기</h3>
-    <a class="mail" href="mailto:minki0818@naver.com">minki0818@naver.com</a>
-    <p>프로젝트나 블로그 글에 대해 궁금한 점이 있으면 편하게 메일 주세요.</p>
+    <p>이메일 <a href="mailto:minki0818@naver.com">minki0818@naver.com</a></p>
   </div>
 </footer>
 
@@ -560,6 +557,58 @@ function choose(animate) {
 }
 document.querySelectorAll("input[name=design]").forEach(e => e.onchange = () => choose(true));
 choose(false);
+
+/* 3. 효과: 움직임 줄이기를 켠 방문자에게는 멈춘 그림만 보입니다 */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  // 첫 화면이 열릴 때 전투기가 점선을 따라 한 번 이륙합니다.
+  const scene = [...document.querySelectorAll(".scene")].find(e => e.getClientRects().length);
+  if (scene && scrollY < innerHeight / 2) {
+    const jet = scene.querySelector(".fly"), track = scene.querySelector(".track"), rest = jet.getAttribute("transform");
+    const [ex, ey, ea, es] = rest.match(/-?[\d.]+/g).map(Number), total = track.getTotalLength();
+    let stop = 0, near = Infinity;
+    for (let l = 0; l <= total; l += 4) {
+      const q = track.getPointAtLength(l), far = Math.hypot(q.x - ex, q.y - ey);
+      if (far < near) { near = far; stop = l; }
+    }
+    let begin = null;
+    const takeoff = time => {
+      begin ??= time;
+      const p = Math.min(1, (time - begin) / 1900), k = p < .5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2;
+      const a = track.getPointAtLength(stop * k), b = track.getPointAtLength(stop * k + 3), end = track.getPointAtLength(stop);
+      const angle = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+      jet.setAttribute("transform", `translate(${a.x + (ex - end.x) * k} ${a.y + (ey - end.y) * k}) rotate(${angle + (ea - angle) * k * k}) scale(${es * (.55 + .45 * k)})`);
+      jet.style.opacity = Math.min(1, p * 5);
+      if (p < 1) requestAnimationFrame(takeoff);
+      else { jet.setAttribute("transform", rest); jet.style.opacity = ""; }
+    };
+    jet.style.opacity = 0;
+    requestAnimationFrame(takeoff);
+  }
+
+  // 전기추진 그림이 화면에 들어오면 플라즈마가 잠시 흐르다가 천천히 멈춥니다.
+  const dots = [...$("plasma").children].map(el => {
+    const t = (el.getAttribute("cx") - 214) / 560;
+    return { el, t, u: (el.getAttribute("cy") - 110) / (22 + t * 58) };
+  });
+  let left = 0, last = 0, moving = false;
+  const flow = time => {
+    const step = Math.min(50, time - last); last = time; left -= step;
+    const speed = .00034 * Math.min(1, Math.max(0, left) / 1800);
+    for (const d of dots) {
+      d.t = (d.t + step * speed * (1.25 - d.u * d.u * .4)) % 1;
+      d.el.setAttribute("cx", 214 + d.t * 560);
+      d.el.setAttribute("cy", 110 + d.u * (22 + d.t * 58));
+      d.el.setAttribute("r", 3.6 - 2.2 * d.t);
+      d.el.setAttribute("opacity", 1 - .85 * d.t);
+    }
+    if (left > 0) requestAnimationFrame(flow); else moving = false;
+  };
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) { left = 0; return; }
+    left = 7000;
+    if (!moving) { moving = true; last = performance.now(); requestAnimationFrame(flow); }
+  }, { threshold: .4 }).observe($("plasma").closest("svg"));
+}
 </script>
 </body>
 </html>
