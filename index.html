@@ -54,11 +54,11 @@ h1 { font-size: clamp(4rem, 7.4vw, 7.75rem); line-height: 1.04; }
 .stat p + p { margin-top: 8px; }
 
 /* 소개 글 */
-.essay { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px 56px; align-items: start; }
-.essay + .essay { margin-top: clamp(48px, 5vw, 72px); padding-top: clamp(48px, 5vw, 72px); border-top: 2px solid var(--pale); }
-.essay h2 { color: var(--blue); font-size: clamp(2rem, 3.3vw, 3.125rem); line-height: 1.24; }
-.essay p { line-height: 1.8; }
-.essay p + p { margin-top: 18px; }
+#about { padding-block: clamp(56px, 6vw, 88px); }
+.essays { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px clamp(28px, 3.4vw, 52px); }
+.essay { border-top: 4px solid var(--blue); padding-top: 22px; }
+.essay h2 { color: var(--blue); font-size: clamp(1.75rem, 2.3vw, 2.25rem); line-height: 1.25; }
+.essay p { margin-top: 14px; font-size: 1.125rem; line-height: 1.7; }
 
 /* 프로젝트: 설계 도면 */
 .sheet { color: #fff; background-color: #1249ab;
@@ -147,26 +147,37 @@ figure { margin: 0; }
 .tools dt { font-weight: 700; }
 
 /* 블로그: 글 목록 */
-#blog { background: var(--bg); }
-.about { display: grid; grid-template-columns: 1fr 1.35fr; gap: 12px 56px; align-items: start; margin-top: 40px; }
-.about h3 { font-size: clamp(2rem, 3.8vw, 3.25rem); color: var(--blue); }
-.posts { margin-top: 16px; border-bottom: 2px solid var(--navy); }
-.posts a { display: block; padding-block: clamp(22px, 3vw, 36px); border-top: 2px solid var(--navy); text-decoration: none; font-family: "Do Hyeon", sans-serif; font-size: clamp(1.625rem, 3.7vw, 3rem); line-height: 1.25; }
-.posts a:hover { color: var(--blue); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
-.also { margin-top: 44px; font-size: 1.75rem; }
-.others { margin-top: 12px; columns: 2; column-gap: 48px; }
-.others li { padding-block: 5px; break-inside: avoid; }
-.more { display: inline-block; margin-top: 32px; padding: 12px 28px; border-radius: 99px; background: var(--blue); color: #fff; font-weight: 700; text-decoration: none; }
+#blog { background: var(--bg); padding-block: clamp(64px, 8vw, 110px); }
+.bloghead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.bloghead .name { margin-top: 8px; font-family: "Do Hyeon", sans-serif; font-size: clamp(1.625rem, 2.6vw, 2.25rem); line-height: 1.2; color: var(--blue); }
+.pitch { margin-top: 20px; max-width: 34em; }
+.more { padding: 12px 28px; border-radius: 99px; background: var(--blue); color: #fff; font-weight: 700; text-decoration: none; }
 .more:hover { background: var(--navy); }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px; }
+.cards a { display: block; height: 100%; padding-bottom: 24px; border-radius: 24px; overflow: hidden; background: #fff; text-decoration: none; }
+.cards a:hover { box-shadow: 0 0 0 4px var(--blue); }
+.cards svg { display: block; width: 100%; height: auto; }
+.cards h3 { margin: 20px 24px 0; font-size: clamp(1.5rem, 2vw, 1.875rem); line-height: 1.28; }
+.cards p { margin: 10px 24px 0; font-size: 1.0625rem; line-height: 1.6; }
+.otherbox { display: grid; grid-template-columns: 1fr 2fr; gap: 16px 48px; margin-top: 44px; }
+.otherbox h3 { font-size: 1.75rem; line-height: 1.3; }
+.others li { display: flex; gap: 16px; align-items: baseline; padding-block: 10px; border-bottom: 1px solid var(--sky); line-height: 1.5; }
+.others li:first-child { padding-top: 0; }
+.others b { flex: none; width: 3.4em; padding: 2px 0; border-radius: 99px; background: var(--navy); color: #fff; font-size: .875em; text-align: center; }
 
 /* 계획: 하늘 */
-.skyline { background: linear-gradient(var(--bg), var(--pale)); padding-block: 0; }
-.plan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 48px; }
-.plan b { display: block; color: var(--blue); font-size: 1.125rem; }
+.skyline { background: linear-gradient(var(--blue) 0 58%, #6fb4fb 100%); color: #fff; padding-block: clamp(64px, 8vw, 110px) 0; }
+.plan li { border-top: 4px solid #fff; padding-top: 18px; }
+.plan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 28px; }
+/* 이륙하듯 한 단계씩 올라갑니다 */
+.plan li:nth-child(1) { margin-top: 90px; }
+.plan li:nth-child(2) { margin-top: 60px; }
+.plan li:nth-child(3) { margin-top: 30px; }
+.plan b { display: block; color: #cfe6ff; font-size: 1.125rem; }
 .plan h3 { font-size: clamp(1.625rem, 2.3vw, 2.125rem); line-height: 1.25; margin-top: 4px; }
 .plan p { font-size: 1.125rem; margin-top: 10px; }
 .runway { display: block; width: 100%; height: auto; margin-top: 40px; }
-footer { background: var(--navy); color: #fff; padding-block: 12px 36px; font-size: 1.0625rem; }
+footer { background: var(--navy); color: #fff; padding-block: 12px 40px; font-size: clamp(1.25rem, 1.5vw, 1.5rem); }
 footer a { margin-left: 8px; text-underline-offset: 4px; }
 
 /* 노트북처럼 세로가 낮은 화면: 첫 화면이 한눈에 들어오고 전체가 덜 크게 */
@@ -187,7 +198,8 @@ footer a { margin-left: 8px; text-underline-offset: 4px; }
   .proj svg { width: min(56%, 400px); max-height: 78%; bottom: 16px; }
   section { padding-block: 88px; }
   h2 { font-size: clamp(2.5rem, 4.6vw, 4rem); }
-  .essay h2 { font-size: clamp(2rem, 3vw, 2.625rem); }
+  .essay p { font-size: 1.0625rem; }
+  #about { padding-block: 60px; }
   .lab svg { max-height: 260px; }
 }
 
@@ -204,13 +216,12 @@ footer a { margin-left: 8px; text-underline-offset: 4px; }
   .stat { min-height: 160px; }
   .award { min-height: 130px; }
   .essay h2 br { display: none; }
-  .essay, .labtext, .lab1, .result, .about, .solve, .cols, .years li { grid-template-columns: minmax(0, 1fr); }
+  .essays, .cards, .labtext, .lab1, .result, .otherbox, .solve, .cols, .years li { grid-template-columns: minmax(0, 1fr); }
   .years li { padding-left: 40px; position: relative; }
   .years div { padding-left: 0; position: static; }
   .years div::before { top: 8px; }
   .years li:not(:last-child) div::after { top: 26px; bottom: -8px; }
   .spec { grid-template-columns: 1fr 1fr; justify-content: stretch; }
-  .others { columns: 1; }
   .tools div { grid-template-columns: 7em 1fr; }
   .sheet text { font-size: 26px; }
   summary { text-align: left; }
@@ -219,6 +230,8 @@ footer a { margin-left: 8px; text-underline-offset: 4px; }
   .graphs figure { flex: 0 0 auto !important; }
   .graphs img { width: auto; height: 270px; }
   .plan { grid-template-columns: 1fr; gap: 32px; }
+  .plan li:nth-child(n) { margin-top: 0; }
+  .skyline { background: linear-gradient(var(--blue) 0 84%, #6fb4fb 100%); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .pic img { transition: none; } }
 </style>
@@ -271,30 +284,23 @@ footer a { margin-left: 8px; text-underline-offset: 4px; }
 <main>
   <section id="about">
     <div class="wrap">
+      <div class="essays">
       <article class="essay">
-        <h2>목표가 없던 학생이 <br>전투기를 보고 <br>꿈을 찾았습니다</h2>
-        <div>
-          <p>학창 시절에는 뚜렷한 목표가 없었고, 대학보다 군대에 먼저 갔습니다. 2023년 봄 공군에 입대해 전투비행단에서 복무했습니다. 그곳에서 전투기를 가까이에서 보았고, 처음으로 꼭 하고 싶은 일이 생겼습니다.</p>
-          <p>꿈이 생기자 공부할 이유도 생겼습니다. 군 생활과 수능 공부를 함께 했고, 전역한 해에 대학에 진학했습니다. 창원대학교에서 우주항공공학을 공부하며, 바라보기만 하던 전투기를 만드는 사람이 되는 길을 걷고 있습니다.</p>
-          <p>활주로에서 시작한 관심은 우주까지 넓어졌습니다. 팀원과 함께 로켓엔진을 설계해 보았고, 전기로 움직이는 우주 엔진을 다루는 연구실로 그 관심을 이어 갑니다.</p>
-        </div>
+        <h2>전투기를 보고 <br>꿈을 찾았습니다</h2>
+        <p>학창 시절에는 뚜렷한 목표가 없었고, 대학보다 군대에 먼저 갔습니다. 공군 전투비행단에서 복무하며 전투기를 가까이에서 보았고, 처음으로 꼭 하고 싶은 일이 생겼습니다.</p>
+        <p>군 생활과 수능 공부를 함께 했고, 전역한 해에 대학에 진학했습니다. 활주로에서 시작한 관심은 로켓엔진 설계를 거쳐 우주 추진 연구로 이어집니다.</p>
       </article>
       <article class="essay">
-        <h2>한 번 더 <br>확인하는 일이 <br>사람을 지킨다고 <br>믿습니다</h2>
-        <div>
-          <p>항공기의 안전은 하늘에 오르기 전, 땅에서 하는 확인에서 시작됩니다. 그 확인을 책임지는 일이 품질입니다. 사람의 안전과 직결된 일이라는 점이 제가 이 분야를 선택한 이유입니다.</p>
-          <p>저는 꼼꼼히 확인하는 일이 잘 맞는 사람입니다. 로켓엔진을 설계할 때도 계산 코드가 내놓은 답을 그대로 믿지 않고, 식을 하나씩 확인하며 고쳤습니다. 서로 다른 두 가정으로 각각 설계해 결과가 얼마나 달라지는지도 비교했습니다.</p>
-          <p>결과를 낸 뒤에는 확인하지 못한 점도 숨기지 않았습니다. 냉각 방법, 얇은 벽을 실제로 만들 수 있는지와 같은 한계를 팀 보고서에 여덟 가지로 정리해 남겼습니다.</p>
-        </div>
+        <h2>확인이 사람을 <br>지킨다고 믿습니다</h2>
+        <p>항공기의 안전은 하늘에 오르기 전, 땅에서 하는 확인에서 시작됩니다. 사람의 안전과 직결된 일이라는 점이 품질 분야를 선택한 이유입니다.</p>
+        <p>로켓엔진을 설계할 때도 계산 코드의 답을 그대로 믿지 않고 식을 하나씩 확인했습니다. 확인하지 못한 한계는 팀 보고서에 여덟 가지로 정리해 남겼습니다.</p>
       </article>
       <article class="essay">
-        <h2>여러 가능성을 <br>열어 두고 <br>먼저 준비합니다</h2>
-        <div>
-          <p>계획을 세울 때 한 가지 결과만 기대하지 않습니다. 할 수 있는 활동을 넓게 찾아보고, 필요한 자격과 경험을 순서대로 정리해 미리 준비합니다.</p>
-          <p>품질 엔지니어를 목표로 정한 뒤에는 무엇이 필요한지부터 나누어 보았습니다. 데이터를 읽는 힘, 항공우주 품질 규격, 전문 자격으로 단계를 정했습니다. 방위산업을 다루는 블로그도 열어 육군, 해군, 공군의 이야기를 직접 찾아 쓰고 있습니다.</p>
-          <p>품질도 문제가 생긴 뒤에 고치는 일보다, 생기기 전에 막는 일이 더 중요하다고 생각합니다. 미리 살피고 대비하는 습관이 저의 가장 큰 강점입니다.</p>
-        </div>
+        <h2>여러 길을 열어 두고 <br>먼저 준비합니다</h2>
+        <p>계획을 세울 때 한 가지 결과만 기대하지 않습니다. 할 수 있는 활동을 넓게 찾아보고, 필요한 자격과 경험을 순서대로 정리해 미리 준비합니다.</p>
+        <p>품질도 문제가 생긴 뒤에 고치는 일보다, 생기기 전에 막는 일이 더 중요하다고 생각합니다. 미리 살피고 대비하는 습관이 저의 가장 큰 강점입니다.</p>
       </article>
+      </div>
     </div>
   </section>
 
@@ -433,26 +439,32 @@ footer a { margin-left: 8px; text-underline-offset: 4px; }
 
   <section id="blog">
     <div class="wrap">
-      <h2>운영 중인 블로그</h2>
-      <div class="about">
-        <h3>쉽게 읽는 방산</h3>
-        <p>방위산업을 처음 접하는 사람도 이해할 수 있게 쓰는 네이버 블로그입니다. 육군, 해군, 공군 이야기를 고르게 다루고, 궁금한 질문 하나에 글 하나로 답합니다.</p>
+      <div class="bloghead">
+        <div><h2>운영 중인 블로그</h2><p class="name">쉽게 읽는 방산</p></div>
+        <a class="more" href="https://blog.naver.com/easydefense">블로그 바로 가기</a>
       </div>
-      <h3 class="also">대표 글</h3>
-      <ul class="posts">
-        <li><a href="https://blog.naver.com/easydefense/224523219238">무기 하나 만드는 데 왜 10년이 넘게 걸릴까?</a></li>
-        <li><a href="https://blog.naver.com/easydefense/224522260230">항공엔진은 왜 국산화가 어려울까?</a></li>
-        <li><a href="https://blog.naver.com/easydefense/224531638203">다 만든 무기는 왜 바로 못 쓸까?</a></li>
+      <p class="pitch">어려운 방위산업을 궁금한 질문 하나로 풀어냅니다. 처음 접하는 사람도 끝까지 읽을 수 있게 쓰는 것이 원칙입니다.</p>
+      <ul class="cards">
+        <li><a href="https://blog.naver.com/easydefense/224523219238">
+          <svg viewBox="0 0 400 192" style="background:#0b4fd0" aria-hidden="true"><path d="M62 158A138 112 0 0 1 338 158" fill="none" stroke="#5fa3f5" stroke-width="3"/><circle cx="62" cy="158" r="8" fill="#8fc6ff"/><circle cx="70" cy="120" r="8" fill="#8fc6ff"/><circle cx="94" cy="86" r="8" fill="#8fc6ff"/><circle cx="131" cy="61" r="8" fill="#8fc6ff"/><circle cx="176" cy="48" r="8" fill="#8fc6ff"/><circle cx="224" cy="48" r="8" fill="#8fc6ff"/><circle cx="269" cy="61" r="8" fill="#8fc6ff"/><circle cx="306" cy="86" r="8" fill="#8fc6ff"/><circle cx="330" cy="120" r="8" fill="#8fc6ff"/><circle cx="338" cy="158" r="12" fill="#fff"/><text x="200" y="152" text-anchor="middle" fill="#fff" style="font:400 62px 'Do Hyeon',sans-serif">10년</text></svg>
+          <h3>무기 하나 만드는 데 왜 10년이 넘게 걸릴까?</h3><p>무기가 군에 도착하기까지의 긴 과정을 따라갑니다.</p></a></li>
+        <li><a href="https://blog.naver.com/easydefense/224522260230">
+          <svg viewBox="0 0 400 192" style="background:#0a2050" aria-hidden="true"><circle cx="200" cy="96" r="82" fill="#12356f" stroke="#8fc6ff" stroke-width="5"/><path d="M220.0 96.0Q246.9 98.3 272.5 110.7L267.6 126.2Q244.9 109.9 219.4 100.8ZM218.5 103.7Q242.5 116.1 261.4 137.3L250.9 149.7Q236.2 126.0 216.1 107.8ZM214.1 110.1Q231.5 130.9 240.9 157.7L226.4 165.1Q221.9 137.6 210.4 113.1ZM207.7 114.5Q215.8 140.3 214.2 168.6L198.0 170.0Q204.4 142.8 203.0 115.8ZM200.0 116.0Q197.7 142.9 185.3 168.5L169.8 163.6Q186.1 140.9 195.2 115.4ZM192.3 114.5Q179.9 138.5 158.7 157.4L146.3 146.9Q170.0 132.2 188.2 112.1ZM185.9 110.1Q165.1 127.5 138.3 136.9L130.9 122.4Q158.4 117.9 182.9 106.4ZM181.5 103.7Q155.7 111.8 127.4 110.2L126.0 94.0Q153.2 100.4 180.2 99.0ZM180.0 96.0Q153.1 93.7 127.5 81.3L132.4 65.8Q155.1 82.1 180.6 91.2ZM181.5 88.3Q157.5 75.9 138.6 54.7L149.1 42.3Q163.8 66.0 183.9 84.2ZM185.9 81.9Q168.5 61.1 159.1 34.3L173.6 26.9Q178.1 54.4 189.6 78.9ZM192.3 77.5Q184.2 51.7 185.8 23.4L202.0 22.0Q195.6 49.2 197.0 76.2ZM200.0 76.0Q202.3 49.1 214.7 23.5L230.2 28.4Q213.9 51.1 204.8 76.6ZM207.7 77.5Q220.1 53.5 241.3 34.6L253.7 45.1Q230.0 59.8 211.8 79.9ZM214.1 81.9Q234.9 64.5 261.7 55.1L269.1 69.6Q241.6 74.1 217.1 85.6ZM218.5 88.3Q244.3 80.2 272.6 81.8L274.0 98.0Q246.8 91.6 219.8 93.0Z" fill="#8fc6ff"/><circle cx="200" cy="96" r="21" fill="#fff"/><path d="M200 86a10 10 0 1 1-10 10" fill="none" stroke="#0b4fd0" stroke-width="4" stroke-linecap="round"/></svg>
+          <h3>항공엔진은 왜 국산화가 어려울까?</h3><p>전투기의 심장이라 불리는 엔진 이야기입니다.</p></a></li>
+        <li><a href="https://blog.naver.com/easydefense/224531638203">
+          <svg viewBox="0 0 400 192" style="background:#8fc6ff" aria-hidden="true"><rect x="118" y="26" width="118" height="142" rx="10" fill="#fff"/><path d="M138 58l8 8 14-16M138 92l8 8 14-16M138 126l8 8 14-16" fill="none" stroke="#0b4fd0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M174 60h42M174 94h42M174 128h24" stroke="#bcdcfc" stroke-width="8" stroke-linecap="round"/><circle cx="246" cy="118" r="34" fill="#dcebfb" fill-opacity=".85" stroke="#0a2050" stroke-width="8"/><path d="M271 143l26 26" stroke="#0a2050" stroke-width="13" stroke-linecap="round"/></svg>
+          <h3>다 만든 무기는 왜 바로 못 쓸까?</h3><p>국방기술품질원이 하는 일을 알아봅니다.</p></a></li>
       </ul>
-      <h3 class="also">다른 글</h3>
-      <ul class="others">
-        <li>K9 자주포는 왜 전 세계에서 팔릴까?</li>
-        <li>하늘을 뒤덮는 드론, 어떻게 막을 수 있을까?</li>
-        <li>전투기 옆에 조종사 없는 비행기가?</li>
-        <li>공군 첫 제트 수송기 C-390, 무엇이 달라질까?</li>
-        <li>로켓 엔진은 어떻게 설계할까?</li>
-      </ul>
-      <a class="more" href="https://blog.naver.com/easydefense">블로그 전체 보기</a>
+      <div class="otherbox">
+        <h3>이런 질문에도 답했습니다</h3>
+        <ul class="others">
+          <li><b>지상</b>K9 자주포는 왜 전 세계에서 팔릴까?</li>
+          <li><b>방공</b>하늘을 뒤덮는 드론, 어떻게 막을 수 있을까?</li>
+          <li><b>항공</b>전투기 옆에 조종사 없는 비행기가?</li>
+          <li><b>공군</b>첫 제트 수송기 C-390, 무엇이 달라질까?</li>
+          <li><b>우주</b>로켓 엔진은 어떻게 설계할까?</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -462,9 +474,9 @@ footer a { margin-left: 8px; text-underline-offset: 4px; }
       <p style="margin-top:16px">품질 엔지니어가 되기 위해 세운 목표입니다.</p>
       <ol class="plan">
         <li><b>데이터</b><h3>ADsP</h3><p>데이터분석 준전문가. 품질 데이터를 읽는 기초</p></li>
+        <li><b>넓은 경험</b><h3>해외 영어 연수</h3><p>폴란드 브로츠와프공대, 2027년 2월</p></li>
         <li><b>규격과 안전</b><h3>AS9100, 산업안전산업기사</h3><p>항공우주 품질경영 규격 교육과 현장 안전 자격</p></li>
         <li><b>전문 자격</b><h3>품질경영기사, 일반기계기사</h3><p>품질과 기계를 함께 이해하는 엔지니어의 기본</p></li>
-        <li><b>넓은 경험</b><h3>해외 영어 연수</h3><p>폴란드 브로츠와프공대, 2027년 2월</p></li>
       </ol>
     </div>
     <svg class="runway" viewBox="0 0 1200 270" aria-hidden="true">
