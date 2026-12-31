@@ -33,7 +33,7 @@ section { padding-block: clamp(80px, 11vw, 150px); }
   grid-template-areas: "hero hero hero hero hero hero" "proj proj proj gpa eng award"; }
 .card { position: relative; overflow: hidden; border-radius: 28px; padding: clamp(20px, 2.2vw, 36px); background: #fff; font-size: 1.125rem; line-height: 1.5; }
 .hero { grid-area: hero; background: var(--blue); color: #fff; min-height: 480px; }
-.scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene { overflow: visible; position: absolute; inset: 0; width: 100%; height: 100%; }
 .narrow { display: none; }
 .copy { position: relative; }
 h1 { font-size: clamp(4rem, 9vw, 9.5rem); line-height: 1.04; }
@@ -162,6 +162,28 @@ figure { margin: 0; }
 footer { background: var(--navy); color: #fff; padding-block: 28px 80px; }
 .mail { display: inline-block; font-size: clamp(2rem, 7.2vw, 6rem); text-decoration-thickness: 3px; text-underline-offset: 10px; margin: 8px 0 28px; }
 
+/* 노트북처럼 세로가 낮은 화면: 첫 화면이 한눈에 들어오고 전체가 덜 크게 */
+@media (min-width: 861px) and (max-height: 820px) {
+  body { font-size: 1.1875rem; line-height: 1.6; }
+  .board { min-height: max(100svh, 560px); }
+  .hero { min-height: 330px; }
+  .card { padding: clamp(18px, 1.7vw, 28px); font-size: 1.0625rem; }
+  h1 { font-size: min(8.4vw, 17.5vh); }
+  .copy p { font-size: 1.25rem; margin-top: 14px; }
+  .stat h3 { font-size: 1.1875rem; }
+  .stat .big { font-size: min(4.2vw, 9.5vh); }
+  .stat p + p { margin-top: 4px; }
+  .proj h3 { font-size: 1.875rem; }
+  .proj svg { width: min(56%, 400px); max-height: 78%; bottom: 16px; }
+  section { padding-block: 88px; }
+  h2 { font-size: clamp(2.5rem, 4.6vw, 4rem); }
+  .essay h2 { font-size: clamp(2.25rem, 3.9vw, 3.375rem); }
+  .essay + .essay { margin-top: 72px; }
+  .essay div { margin-top: 24px; }
+  .lab svg { max-height: 260px; }
+  .mail { font-size: clamp(2rem, 5vw, 4.25rem); }
+}
+
 @media (max-width: 860px) {
   .board { min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-template-areas: "hero hero" "proj proj" "gpa eng" "award award"; }
   .hero { min-height: 0; padding-bottom: 0; }
@@ -201,7 +223,7 @@ footer { background: var(--navy); color: #fff; padding-block: 28px 80px; }
         <g id="jet"><path d="M-150 14l-26-52h30l40 40z" fill="#8fc6ff"/><path d="M-160 12C-90-6 40-16 96-6l68 16c-40 14-180 20-324 10z" fill="#fff"/><path d="M30-10c14-16 44-18 66 5z" fill="#0a2050"/><path d="M50 14L-70 44h-34l52-32z" fill="#8fc6ff"/><path d="M-176 8l-60 6 60 6z" fill="#cfe6ff"/></g>
         <g id="sat"><path d="M-46-9h28V9h-28zM18-9h28V9H18z" fill="#8fc6ff" stroke="#fff" stroke-width="2.5"/><rect x="-14" y="-14" width="28" height="28" rx="5" fill="#fff"/></g>
       </defs></svg>
-      <svg class="scene wide" viewBox="0 0 1400 580" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="이민기의 사진과 활주로에서 위성까지 날아오르는 전투기">
+      <svg class="scene wide" viewBox="0 0 1400 580" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="이민기의 사진과 활주로에서 위성까지 날아오르는 전투기">
         <circle cx="1130" cy="400" r="262" fill="#1b62e2"/><circle cx="1130" cy="400" r="184" fill="#3a83f2"/>
         <g fill="#fff"><circle cx="905" cy="150" r="2"/><circle cx="1340" cy="250" r="2.5"/><circle cx="1370" cy="150" r="2"/></g>
         <path d="M280 556C600 556 830 440 990 270S1210 80 1310 66" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 13" stroke-linecap="round"/>
