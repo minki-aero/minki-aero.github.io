@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이민기 | 우주항공공학도</title>
+<meta name="description" content="공군 급유차 운전병에서 우주항공공학도가 된 이민기의 홈페이지입니다. 액체로켓엔진 설계 프로젝트와 방산 블로그를 소개합니다.">
+<meta property="og:title" content="이민기 | 우주항공공학도">
+<meta property="og:description" content="급유차를 몰던 공군 운전병이 로켓엔진을 설계해 봤습니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d5e7f2'/%3E%3Cpath d='M4 9h8l4 5 12-9v22L16 18l-4 5H4z' fill='%23b92843'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 색: 액체산소의 옅은 파랑과 붉게 염색한 등유 연료에서 가져옴 */
+:root {
+  --lox: #d5e7f2;
+  --lox-deep: #8fb9d3;
+  --fuel: #b92843;
+  --ink: #14233b;
+  --ink-soft: #46566e;
+  --line: #c9d5df;
+  --paper: #ffffff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; color-scheme: light; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 1.0625rem; line-height: 1.75; word-break: keep-all; overflow-wrap: break-word;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 24px; }
+a { color: var(--fuel); text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--fuel); outline-offset: 4px; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+/* 첫 화면 */
+.hero { background: var(--lox); }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-block: 20px; }
+.top strong { font-size: 1.125rem; }
+.top nav { display: flex; gap: 20px; }
+.top nav a { color: var(--ink); text-decoration: none; padding-block: 4px; }
+.top nav a:hover { text-decoration: underline; }
+h1 { font-size: clamp(2rem, 5.4vw, 3.75rem); line-height: 1.25; letter-spacing: -0.035em; font-weight: 700; padding-top: clamp(28px, 5vw, 56px); }
+.intro { max-width: 36em; margin-top: 20px; }
+.engine { margin-top: 24px; padding-bottom: 40px; }
+.engine svg { display: block; width: 100%; height: auto; }
+.engine text { font-size: 9px; fill: var(--ink); }
+.panel { display: grid; grid-template-columns: minmax(260px, 1fr) 2fr; gap: 20px 48px; align-items: end; border-top: 2px solid var(--ink); padding-top: 20px; }
+.control label { display: flex; justify-content: space-between; font-weight: 500; }
+input[type=range] { width: 100%; height: 32px; margin: 4px 0 0; accent-color: var(--fuel); cursor: pointer; }
+.read { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 20px; }
+.read dt { font-size: .9375rem; color: var(--ink-soft); }
+.read dd { font-size: 1.375rem; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.note { font-size: .9375rem; line-height: 1.65; color: var(--ink-soft); }
+.engine .note { margin-top: 20px; max-width: 50em; }
+
+/* 본문 */
+.sec { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px 48px; padding-block: clamp(52px, 8vw, 88px); }
+.sec + .sec { border-top: 1px solid var(--line); }
+h2 { font-size: 1.75rem; line-height: 1.35; letter-spacing: -0.025em; }
+h3 { font-size: 1.1875rem; line-height: 1.5; }
+.body > * + * { margin-top: 20px; }
+.body > * + h3 { margin-top: 40px; }
+.body > h3 + * { margin-top: 8px; }
+.body p { max-width: 40em; }
+
+.path li { position: relative; padding: 0 0 32px 32px; }
+.path li::before { content: ""; position: absolute; left: 0; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--fuel); }
+.path li:not(:last-child)::after { content: ""; position: absolute; left: 5px; top: 20px; bottom: -8px; width: 2px; background: var(--fuel); }
+.path li:last-child { padding-bottom: 0; }
+
+.facts { display: grid; grid-template-columns: 8em 1fr; gap: 10px 24px; }
+.facts dt { color: var(--ink-soft); }
+.scroll { overflow-x: auto; }
+table { width: 100%; min-width: 480px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 500; padding-bottom: 8px; }
+th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--line); font-weight: 400; }
+thead th { border-bottom: 2px solid var(--ink); font-weight: 700; }
+th:first-child { text-align: left; padding-left: 0; }
+.limits { list-style: disc; padding-left: 1.2em; }
+
+.posts li { padding-block: 18px; border-bottom: 1px solid var(--line); }
+.posts li:first-child { border-top: 2px solid var(--ink); }
+.posts a { color: var(--ink); }
+
+footer { background: var(--ink); color: #fff; }
+footer .wrap { padding-block: 56px; }
+footer h2 { margin-bottom: 12px; }
+footer a { color: #fff; }
+
+@media (max-width: 760px) {
+  .sec, .panel { grid-template-columns: minmax(0, 1fr); }
+  .read { grid-template-columns: 1fr 1fr; }
+  .engine text { font-size: 15px; }
+  .facts { grid-template-columns: 1fr; gap: 0; }
+  .facts dd { margin-bottom: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <strong>이민기</strong>
+      <nav aria-label="주요 메뉴">
+        <a href="#story">이야기</a>
+        <a href="#project">프로젝트</a>
+        <a href="#blog">블로그</a>
+        <a href="#contact">연락처</a>
+      </nav>
+    </div>
+
+    <h1>급유차를 몰던 공군 운전병이<br>로켓엔진을 설계해 봤습니다</h1>
+    <p class="intro">창원대학교 우주항공공학과에서 공부하고 있습니다. 졸업 후 방산과 항공 분야에서 품질을 책임지는 엔지니어로 일하는 것이 목표입니다.</p>
+
+    <figure class="engine">
+      <svg id="drawing" viewBox="0 0 500 206" role="img" aria-label="연소실, 노즐 목, 노즐로 이루어진 로켓엔진 단면">
+        <defs><linearGradient id="heat" gradientUnits="userSpaceOnUse" y1="0" y2="0"></linearGradient></defs>
+        <path id="gas" fill="url(#heat)" stroke="#14233b" stroke-width="1.6" stroke-linejoin="round"/>
+        <line id="axis" y1="103" y2="103" stroke="#14233b" stroke-width=".6" stroke-dasharray="10 3 2 3"/>
+        <text id="t1" text-anchor="middle">연소실</text>
+        <text id="t2" text-anchor="middle">노즐 목</text>
+        <text id="t3" text-anchor="end">노즐</text>
+      </svg>
+      <div class="panel">
+        <div class="control">
+          <label for="pe"><span>노즐 출구 압력</span><output id="peOut" for="pe"></output></label>
+          <input id="pe" type="range" min="0" max="2" step="0.01" value="2">
+        </div>
+        <dl class="read">
+          <div><dt>팽창비</dt><dd id="eps"></dd></div>
+          <div><dt>출구 지름</dt><dd id="de"></dd></div>
+          <div><dt>진공 비추력</dt><dd id="isp"></dd></div>
+          <div><dt>출구 온도</dt><dd id="te"></dd></div>
+        </dl>
+      </div>
+      <figcaption class="note">막대를 움직이면 진공 추력 1,000 N을 내는 엔진의 모양이 실제 비율대로 바뀝니다. 출구 압력을 낮출수록 노즐이 커지고 연료 효율(비추력)이 좋아집니다. 색은 기체 온도로, 붉을수록 뜨겁습니다. 이상기체 등엔트로피 식으로 계산했고 노즐은 15° 원뿔로 단순화했습니다.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="sec" id="story">
+    <h2>나의 이야기</h2>
+    <ol class="path">
+      <li><h3>대학보다 군대에 먼저 갔습니다</h3><p>학창 시절에는 뚜렷한 목표가 없었습니다. 2023년 공군에서 급유차 운전병으로 복무를 시작했습니다.</p></li>
+      <li><h3>전투기를 보며 하고 싶은 일을 찾았습니다</h3><p>복무 중에 항공 분야에서 일하고 싶다는 꿈이 생겼습니다. 그래서 수능을 다시 준비했습니다.</p></li>
+      <li><h3>전과로 우주항공공학과에 왔습니다</h3><p>2025년에 전역했습니다. 창원대학교에 다른 전공으로 입학했고, 좋은 성적을 받아 우주항공공학과로 옮겼습니다.</p></li>
+      <li><h3>지금은 만들고, 쉽게 설명합니다</h3><p>수업에서 로켓엔진을 설계하고, 배운 것과 방위산업 이야기를 블로그에 쉬운 말로 풀어 씁니다.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="project">
+    <h2>액체로켓엔진<br>개념설계</h2>
+    <div class="body">
+      <p>궤도수송선(OTV)을 저궤도에서 정지궤도까지 보내는 1 kN급 엔진을 설계한 2026년 2학기 팀 프로젝트입니다. 저는 연소 해석과 성능 계산을 맡았습니다.</p>
+      <dl class="facts">
+        <dt>추진제</dt><dd>액체산소와 등유(LOX/RP-1)</dd>
+        <dt>설계 조건</dt><dd>연소실 압력 30 bar, 노즐 출구 압력 0.01 bar</dd>
+        <dt>임무 조건</dt><dd>초기 질량 500 kg, 필요한 속도 변화량 3.93 km/s</dd>
+        <dt>사용 도구</dt><dd>NASA CEA, MATLAB</dd>
+      </dl>
+
+      <h3>가정에 따라 답이 달라졌습니다</h3>
+      <p>연소 기체가 노즐을 지나며 화학 반응을 멈춘다고 보면(Frozen) 산화제와 연료의 비율(O/F)은 2.3이 가장 좋았습니다. 반응이 끝까지 이어진다고 보면(Equilibrium) 3.0이 가장 좋았습니다.</p>
+      <p>실제 엔진은 그 사이에 있습니다. 근거 없이 하나를 고르는 대신, 두 조건으로 각각 설계해 비교했습니다.</p>
+
+      <div class="scroll" tabindex="0" role="region" aria-label="해석 모델별 성능 비교표">
+        <table>
+          <caption>같은 O/F 2.3에서 해석 모델별로 구한 성능</caption>
+          <thead><tr><th scope="col">항목</th><th scope="col">Frozen</th><th scope="col">등엔트로피</th><th scope="col">Equilibrium</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">특성속도 (m/s)</th><td>1,768.5</td><td>1,760.1</td><td>1,813.9</td></tr>
+            <tr><th scope="row">노즐 팽창비</th><td>131.2</td><td>146.5</td><td>176.0</td></tr>
+            <tr><th scope="row">추력계수</th><td>1.907</td><td>1.921</td><td>2.031</td></tr>
+            <tr><th scope="row">진공 비추력 (초)</th><td>343.9</td><td>344.8</td><td>375.7</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>아직 다루지 못한 것</h3>
+      <ul class="limits">
+        <li>실제 반응 속도를 반영한 해석</li>
+        <li>연료를 뿌리는 인젝터와 냉각 설계</li>
+        <li>특성곡선법(MOC)을 이용한 정밀한 노즐 곡면</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="blog">
+    <h2>쉽게 읽는 방산</h2>
+    <div class="body">
+      <p>방위산업을 처음 접하는 사람도 이해할 수 있게 쓰는 네이버 블로그입니다.</p>
+      <!-- 글마다 링크를 걸려면 <h3>제목</h3>을 <h3><a href="글 주소">제목</a></h3>로 바꾸세요 -->
+      <ul class="posts">
+        <li><h3>전투기의 심장, 항공엔진은 왜 국산화가 어려울까?</h3><p class="note">블로그에서 가장 많이 읽힌 글</p></li>
+        <li><h3>국방기술품질원이 하는 일, 다 만든 무기는 왜 바로 못 쓸까?</h3><p class="note">목표로 하는 품질 분야를 다룬 글</p></li>
+        <li><h3>로켓 엔진은 어떻게 설계할까? 학부 프로젝트로 직접 해 본 이야기</h3><p class="note">위 프로젝트를 쉽게 풀어 쓴 글</p></li>
+      </ul>
+      <p><a href="https://blog.naver.com/easydefense">블로그에서 글 읽기</a></p>
+    </div>
+  </section>
+
+  <section class="sec" id="skills">
+    <h2>역량과 성과</h2>
+    <dl class="facts">
+      <dt>학점</dt><dd>4.21 / 4.5 (2026년 2학기까지)</dd>
+      <dt>영어</dt><dd>TOEIC Speaking IH (2026년 11월)</dd>
+      <dt>수상</dt><dd>2026 자율전공학부 융합멘토링 우수상</dd>
+      <dt>해석</dt><dd>NASA CEA, MATLAB (AI를 활용해 코드 작성)</dd>
+      <dt>설계</dt><dd>AutoCAD, SolidWorks 기초</dd>
+      <dt>공부하는 것</dt><dd>Python, 데이터분석 준전문가(ADsP)</dd>
+      <dt>병역</dt><dd>공군 복무 (2025년 전역)</dd>
+    </dl>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>연락처</h2>
+    <ul>
+      <!-- 이메일을 공개하려면 아래 줄의 주석 표시를 지우고 주소 두 곳을 바꾸세요
+      <li>이메일 <a href="mailto:내주소@example.com">내주소@example.com</a></li>
+      -->
+      <li>블로그 <a href="https://blog.naver.com/easydefense">blog.naver.com/easydefense</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+// 이상기체 등엔트로피 식으로 엔진 모양과 성능을 계산합니다.
+const GAMMA = 1.24, PC = 30e5, TC = 3520.5, CSTAR = 1760.1, THRUST = 1000, G0 = 9.80665;
+const LSTAR = 1205, CONTRACTION = 8;            // 특성길이(mm), 수축비
+const TAN30 = Math.tan(Math.PI / 6), TAN15 = Math.tan(Math.PI / 12);
+const $ = id => document.getElementById(id);
+
+const tempRatio = M => 1 / (1 + (GAMMA - 1) / 2 * M * M);
+const areaRatio = M => Math.pow(2 / (GAMMA + 1) / tempRatio(M), (GAMMA + 1) / (2 * (GAMMA - 1))) / M;
+
+// 면적비로 마하수를 구합니다(이분법).
+function machFrom(area, supersonic) {
+  let lo = supersonic ? 1 : 1e-4, hi = supersonic ? 12 : 1;
+  for (let i = 0; i < 50; i++) {
+    const mid = (lo + hi) / 2;
+    if ((areaRatio(mid) < area) === supersonic) lo = mid; else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+// 온도를 붉은색(뜨거움)과 흰색에 가까운 파랑(차가움) 사이의 색으로 바꿉니다.
+function heatColor(t) {
+  const k = Math.min(1, Math.max(0, (t - 0.2) / 0.8));
+  const cold = [244, 250, 253], hot = [185, 40, 67];
+  return `rgb(${cold.map((c, i) => Math.round(c + (hot[i] - c) * k)).join()})`;
+}
+
+function draw() {
+  const peBar = Math.pow(10, -$("pe").value);
+  const pr = peBar * 1e5 / PC, g = GAMMA;
+  const Me = Math.sqrt(2 / (g - 1) * (Math.pow(pr, -(g - 1) / g) - 1));
+  const eps = areaRatio(Me);
+  const cf = Math.sqrt(2 * g * g / (g - 1) * Math.pow(2 / (g + 1), (g + 1) / (g - 1)) * (1 - Math.pow(pr, (g - 1) / g))) + pr * eps;
+
+  // 치수(mm)
+  const At = THRUST / (cf * PC) * 1e6;
+  const rt = Math.sqrt(At / Math.PI), rc = rt * Math.sqrt(CONTRACTION), re = rt * Math.sqrt(eps);
+  const Lcone = (rc - rt) / TAN30;
+  const Vcone = Math.PI / 3 * Lcone * (rc * rc + rc * rt + rt * rt);
+  const Lcyl = (LSTAR * At - Vcone) / (CONTRACTION * At);
+  const Ldiv = (re - rt) / TAN15;
+
+  const x0 = 6, y = 103, x1 = x0 + Lcyl, x2 = x1 + Lcone, x3 = x2 + Ldiv;
+  $("gas").setAttribute("d", `M${x0} ${y - rc}H${x1}L${x2} ${y - rt}L${x3} ${y - re}V${y + re}L${x2} ${y + rt}L${x1} ${y + rc}H${x0}Z`);
+  $("axis").setAttribute("x1", 0); $("axis").setAttribute("x2", x3 + 8);
+
+  const stops = [[x0, 1], [x1, tempRatio(machFrom(CONTRACTION, false))], [x2, tempRatio(1)]];
+  for (let i = 1; i <= 24; i++) {
+    const s = Math.pow(i / 24, 2), r = rt + (re - rt) * s;
+    stops.push([x2 + Ldiv * s, tempRatio(machFrom((r / rt) ** 2, true))]);
+  }
+  $("heat").setAttribute("x1", x0); $("heat").setAttribute("x2", x3);
+  $("heat").innerHTML = stops.map(([x, t]) => `<stop offset="${(x - x0) / (x3 - x0)}" stop-color="${heatColor(t)}"/>`).join("");
+
+  const place = (id, x, yy) => { $(id).setAttribute("x", x); $(id).setAttribute("y", yy); };
+  place("t1", x0 + Lcyl / 2, y - rc - 8);
+  place("t2", x2, y + rc + 14);
+  place("t3", x3 - 4 < x2 + 60 ? x3 + 34 : x2 + Ldiv * 0.55, y - rt - (re - rt) * 0.55 - 10);
+
+  $("peOut").textContent = peBar.toFixed(peBar < 0.1 ? 3 : 2) + " bar";
+  $("eps").textContent = eps.toFixed(1);
+  $("de").textContent = (2 * re).toFixed(0) + " mm";
+  $("isp").textContent = (CSTAR * cf / G0).toFixed(1) + "초";
+  $("te").textContent = Math.round(TC * tempRatio(Me)).toLocaleString("ko-KR") + " K";
+}
+$("pe").addEventListener("input", draw);
+draw();
+</script>
+</body>
+</html>
